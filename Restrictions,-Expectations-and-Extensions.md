@@ -8,7 +8,7 @@ These restrictions, expectations and extensions are defined as configuration. Th
 
 # Rules
 
-A rules expresses a restriction to or an expectation on top of JSON Schema.
+A rule expresses a restriction to or an expectation on top of JSON Schema.
 
 ## Rule Assumptions
 
@@ -19,10 +19,22 @@ A rules expresses a restriction to or an expectation on top of JSON Schema.
 ## Rule Definition
 
 - A rule must define the reason it is imposed.
-- A rule must define the language(s) it is applicable to.
+- A rule must define the language it is applicable to.
 - The applicability of a rule to a value is initially defined as a regular expressions that matches one or more JSON Pointer to a value.
 - The applicability of a rule to a value is optionally further refined by a function that receives (a) all data models by name, (b) the name of the data model, (c) the root value of the data model, (d) the JSON pointer to the value and (e) the value if the JSON Pointer regular expression matches and returns whether the rule is still applicable.
+- The function that checks for applicability should dismiss a value as not applicable as quickly as possible.
 - Whether a value violates the rule is determined by a function that receives (a) all data models by name, (b) the name of the data model, (c) the root value of the data model, (d) the JSON pointer to the value and (e) the value if the applicability of the rule has been established.
 - The function checking for violation returns whether a violation has occurred and, if it has, how to resolve the violation.
+
+# Extensions
+
+A extension adds additional features to JSON Schema that are not supported by default. This is done using extension properties that start with `x-dmf-`. An extension property is made up of
+
+1. the language it is applicable to,
+1. a description that establishes why the extension exists and where it should be used,
+1. the property name and
+1. the schema of the property defined using JSON Schema.
+
+# Languages
 
 The following sections discuss each supported language and define the restrictions, expectations and extensions for that language.
