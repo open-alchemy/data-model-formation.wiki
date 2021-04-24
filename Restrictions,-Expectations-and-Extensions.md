@@ -1,9 +1,28 @@
-DataModelFormation translations from JSON Schema to another language (such as SQLAlchemy) try to find the closest possible mapping. However, there are certain JSON Schema features that may not be supported by the output language, some optional JSON Schema elements may be required in the output language and JSON Schema may not be descriptive enough for all features in the output language. DataModelFormation addresses this by imposing restrictions (JSON Schema features that cannot be used), expectations (optional JSON Schema features that must be used) and extensions (additions to JSON Schema) depending on the requested output language(s).
+DataModelFormation translations from JSON Schema to another language (such as SQLAlchemy) try to find the closest possible mapping. However, there are certain JSON Schema features that may not be supported by the output language, some optional JSON Schema elements may be required in the output language and JSON Schema may not be descriptive enough for all features in the output language. DataModelFormation addresses this by defining rules that impose restrictions (JSON Schema features that cannot be used) and expectations (optional JSON Schema features that must be used) and adding extensions (additions to JSON Schema) depending on the requested output language(s).
 
-These restrictions, expectations and extensions are defined as configuration. The focus for restrictions and expectations is to detect violations as early as possible and to teach how to comply with them. Whenever a violation is detected the user must be informed:
+These restrictions, expectations and extensions are defined as configuration. The focus for rules is to detect violations as early as possible and to teach how to comply with them. Whenever a violation is detected the user must be informed:
 
 1. where in the schema did the violation occur,
-1. why is the restriction or expectation imposed and
+1. why is the rule imposed and
 1. how to resolve the violation.
+
+# Rules
+
+A rules expresses a restriction to or an expectation on top of JSON Schema.
+
+## Rule Assumptions
+
+1. Each data model is considered to have its own JSON Schema.
+1. A data model is defined by (a) a name and (b) the root value.
+1. Each value within a data model is addressable using a JSON Pointer (https://tools.ietf.org/html/rfc6901).
+
+## Rule Definition
+
+- A rule must define the reason it is imposed.
+- A rule must define the language(s) it is applicable to.
+- The applicability of a rule to a value is initially defined as a regular expressions that matches one or more JSON Pointer to a value.
+- The applicability of a rule to a value is optionally further refined by a function that receives (a) all data models by name, (b) the name of the data model, (c) the root value of the data model, (d) the JSON pointer to the value and (e) the value if the JSON Pointer regular expression matches and returns whether the rule is still applicable.
+- Whether a value violates the rule is determined by a function that receives (a) all data models by name, (b) the name of the data model, (c) the root value of the data model, (d) the JSON pointer to the value and (e) the value if the applicability of the rule has been established.
+- The function checking for violation returns whether a violation has occurred and, if it has, how to resolve the violation.
 
 The following sections discuss each supported language and define the restrictions, expectations and extensions for that language.
