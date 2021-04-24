@@ -2,7 +2,7 @@ DataModelFormation translations from JSON Schema to another language (such as SQ
 
 # Contents  
 1. [Rules](#rules)
-  a. [Rule Assumptions](#rule-assumptions)
+  i. [Rule Assumptions](#rule-assumptions)
 
 These restrictions, expectations and extensions are defined as configuration. The focus for rules is to detect violations as early as possible and to teach how to comply with them. Whenever a violation is detected the user must be informed:
 
