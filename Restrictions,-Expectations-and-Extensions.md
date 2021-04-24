@@ -1,0 +1,3 @@
+DataModelFormation translations from JSON Schema to another language (such as SQLAlchemy) try to find the closest possible mapping. However, there are certain JSON Schema features that may not be supported by the output language, some optional JSON Schema elements may be required in the output language and JSON Schema may not be descriptive enough for all features in the output language. DataModelFormation addresses this by imposing restrictions (JSON Schema features that cannot be used), expectations (optional JSON Schema features that must be used) and extensions (additions to JSON Schema) depending on the requested output language(s).
+
+The following sections discuss each supported language and define the restrictions, expectations and extensions for that language.
