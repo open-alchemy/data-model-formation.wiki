@@ -41,3 +41,24 @@ class Employee(Base):
     id = sa.Column(sa.Integer, primary_key=True)
     name = sa.Column(sa.String)
 ```
+
+And/ or also translated to the following dataclass:
+
+```Python
+from dataclasses import dataclass
+
+
+@dataclass
+class Employee:
+    """
+    Person that works for a company
+
+    Attrs:
+      id: Unique identifier for the employee
+      name: A word or set of words by which a person is known
+
+    """
+
+    id: int
+    name: str
+```
