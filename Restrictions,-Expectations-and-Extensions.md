@@ -37,4 +37,4 @@ A extension adds additional features to JSON Schema that are not supported by de
 
 # Languages
 
-The following sections discuss each supported language and define the restrictions, expectations and extensions for that language.
+The following sections discuss each supported language and defines the rules and extensions for that language.
