@@ -1,7 +1,8 @@
 DataModelFormation translations from JSON Schema to another language (such as SQLAlchemy) try to find the closest possible mapping. However, there are certain JSON Schema features that may not be supported by the output language, some optional JSON Schema elements may be required in the output language and JSON Schema may not be descriptive enough for all features in the output language. DataModelFormation addresses this by defining rules that impose restrictions (JSON Schema features that cannot be used) and expectations (optional JSON Schema features that must be used) and adding extensions (additions to JSON Schema) depending on the requested output language(s).
 
 # Contents  
-[Rules](#rules)  
+1. [Rules](#rules)
+  a. [Rule Assumptions](#rule-assumptions)
 
 These restrictions, expectations and extensions are defined as configuration. The focus for rules is to detect violations as early as possible and to teach how to comply with them. Whenever a violation is detected the user must be informed:
 
