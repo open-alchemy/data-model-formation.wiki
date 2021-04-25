@@ -5,12 +5,12 @@ definitions:
   Employee:
     description: Person that works for a company
     type: object
-    x-dmf-tablename: employee
+    x-dmf-sqlalchemy-tablename: employee
     properties:
       id:
         description: Unique identifier for the employee
         type: integer
-        x-dmf-primary-key: true
+        x-dmf-sqlalchemy-primary-key: true
       name:
         description: A word or set of words by which a person is known
         type: string
