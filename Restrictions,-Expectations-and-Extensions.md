@@ -36,7 +36,7 @@ A rule expresses a restriction to or an expectation on top of JSON Schema.
 
 # Extensions
 
-A extension adds additional features to JSON Schema that are not supported by default. This is done using extension properties that start with `x-dmf-`. An extension property is made up of
+A extension adds additional features to JSON Schema that are not supported by default. This is done using extension properties that start with `x-dmf-<language>-`. An extension property is made up of
 
 1. the language it is applicable to,
 1. a description that establishes why the extension exists and where it should be used,
@@ -46,3 +46,17 @@ A extension adds additional features to JSON Schema that are not supported by de
 # Languages
 
 The following sections discuss each supported language and defines the rules and extensions for that language.
+
+## Global
+
+The following rules apply to all languages.
+
+1. `allOf`, `anyOf`, `oneOf` and `not` are not supported for implementation simplicity. This may be relaxed in the future.
+1. `$ref` is not supported for implementation simplicity. This may be relaxed in the future.
+
+## SQLAlchemy
+
+SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.org
+
+1. A data model root must be of type `object` or `[object]`. This is because a data model is mapped to a database table which is most closely related to the `object` type.
+1. 
