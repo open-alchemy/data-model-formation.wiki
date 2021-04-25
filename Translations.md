@@ -15,3 +15,6 @@ DataModelFormation translates data models defines in JSON Schema to their equiva
 | `string` with `time` format      | `Time`: https://docs.sqlalchemy.org/en/14/core/type_basics.html#sqlalchemy.types.Time         |
 | `string`                         | `String`: https://docs.sqlalchemy.org/en/14/core/type_basics.html#sqlalchemy.types.String     |
 | `boolean`                        | `Boolean`: https://docs.sqlalchemy.org/en/14/core/type_basics.html#sqlalchemy.types.Boolean   |
+
+- The `primary_key` argument to a `Column` is set based on `x-dmf-sqlalchemy-primary-key`.
+- The `nullable` argument is set based on whether `null` is in the `type` array.
