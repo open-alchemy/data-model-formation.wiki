@@ -69,3 +69,7 @@ SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.o
 1. The data model root value either cannot use `additionalProperties` or it must set it to `false`. This is because SQL databases cannot have an arbitrary number of additional columns.
 1. The data model root value either cannot use `patternProperties`. This is because SQL databases cannot have an arbitrary number of additional columns.
 1. The data model root value cannot use `dependencies`. This is for implementation simplicity, which may be relaxed in the future.
+
+### Property Value
+
+1. If a property is of type `string`, it cannot define `maxLength`. This is for implementation simplicity, which may be relaxed in the future.
