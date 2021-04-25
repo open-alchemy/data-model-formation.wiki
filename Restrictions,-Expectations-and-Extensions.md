@@ -73,3 +73,8 @@ SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.o
 ### Property Value
 
 1. If a property is of type `string`, it cannot define `maxLength`. This is for implementation simplicity, which may be relaxed in the future.
+
+### Extensions
+
+1. Each data model root value must have the `x-dmf-sqlalchemy-tablename` extension property as a string which defines the table name the data model is mapped to in the database. This is because every table in the database must have a name.
+1. A data model property may include the `x-dmf-sqlalchemy-primary-key` extension property which sets the column for the property to be a primary key of the table in the database.
