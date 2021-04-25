@@ -51,12 +51,13 @@ The following sections discuss each supported language and defines the rules and
 
 The following rules apply to all languages.
 
-1. `allOf`, `anyOf`, `oneOf` and `not` are not supported for implementation simplicity. This may be relaxed in the future.
-1. `$ref` is not supported for implementation simplicity. This may be relaxed in the future.
+1. `allOf`, `anyOf`, `oneOf` and `not` are not supported. This is for implementation simplicity, which may be relaxed in the future.
+1. `$ref` is not supported . This is for implementation simplicity, which may be relaxed in the future.
 
 ## SQLAlchemy
 
 SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.org
 
-1. A data model root must be of type `object` or `[object]`. This is because a data model is mapped to a database table which is most closely related to the `object` type.
-1. 
+1. The data model root value must be of type `object` or `[object]`. This is because a data model is mapped to a database table which is most closely related to the `object` type.
+1. The data model root value must define at least 1 property under `properties`. This is because a database table must have at least 1 column.
+1. The data model root value must have properties that are of the types `string`, `integer`, `number` or `boolean`, a combination of these with `null` or `null`. This is for implementation simplicity, which may be relaxed in the future.
