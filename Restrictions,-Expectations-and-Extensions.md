@@ -65,7 +65,7 @@ SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.o
 1. The data model root value must be of type `object` or `[object]`. This is because a data model is mapped to a database table which is most closely related to the `object` type.
 1. The data model root value must define at least 1 property under `properties`. This is because properties are mapped to database columns and a database table must have at least 1 column.
 1. The property names must be valid identifiers and not be a keyword as defined here: https://docs.python.org/3/reference/lexical_analysis.html#identifiers. This is because properties are mapped to class attributes which must satisfy this constraint.
-1. The data model root value must have properties that are of the types `string`, `integer`, `number` or `boolean`, a combination of these with `null` or `null`. This is for implementation simplicity, which may be relaxed in the future.
+1. The data model root value must have properties that are of the types `string`, `integer`, `number` or `boolean` or a combination of these with `null` in an array. This is for implementation simplicity, which may be relaxed in the future.
 1. The data model root value either cannot use `additionalProperties` or it must set it to `false`. This is because SQL databases cannot have an arbitrary number of additional columns.
 1. The data model root value either cannot use `patternProperties`. This is because SQL databases cannot have an arbitrary number of additional columns.
 1. The data model root value cannot use `dependencies`. This is for implementation simplicity, which may be relaxed in the future.
