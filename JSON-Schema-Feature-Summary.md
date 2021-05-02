@@ -13,6 +13,7 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
 1. [Media](#media)
 1. [Combining Schemas](#combining-schemas)
 1. [Conditional Subschemas](#conditional-subschemas)
+1. [`$schema`}(#$schema)
 
 # Types
 
@@ -109,3 +110,7 @@ More information: https://json-schema.org/understanding-json-schema/reference/co
 * `if` defines a subschema that, if it matches, applies the subschema under `then` and otherwise applies the subschema under `else`.
 
 More information: https://json-schema.org/understanding-json-schema/reference/conditionals.html
+
+# `$schema`
+
+Defines the JSON Schema draft for the JSON fragment. More information: https://json-schema.org/understanding-json-schema/reference/schema.html
