@@ -35,9 +35,9 @@ DataModelFormation translates data models defines in JSON Schema to their equiva
 | -------------------------------- | --------------------------------------------------------------------------------------- |
 | `integer`                        | `int`: https://docs.python.org/3/library/functions.html#int                             |
 | `number`                         | `float`: https://docs.python.org/3/library/functions.html#float                         |
-| `string` with `date-time` format | `date time.datetime`: https://docs.python.org/3/library/datetime.html#datetime.datetime |
-| `string` with `date` format      | `date time.date`: https://docs.python.org/3/library/datetime.html#datetime.date         |
-| `string` with `time` format      | `date time.time`: https://docs.python.org/3/library/datetime.html#datetime.time         |
+| `string` with `date-time` format | `datetime.datetime`: https://docs.python.org/3/library/datetime.html#datetime.datetime |
+| `string` with `date` format      | `datetime.date`: https://docs.python.org/3/library/datetime.html#datetime.date         |
+| `string` with `time` format      | `datetime.time`: https://docs.python.org/3/library/datetime.html#datetime.time         |
 | `string`                         | `str`: https://docs.python.org/3/library/stdtypes.html#str                              |
 | `boolean`                        | `bool`: https://docs.python.org/3/library/functions.html#bool                           |
 
