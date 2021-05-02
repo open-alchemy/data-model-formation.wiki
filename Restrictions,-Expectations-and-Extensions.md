@@ -55,6 +55,9 @@ The following rules apply to all languages.
 
 1. `allOf`, `anyOf`, `oneOf` and `not` are not supported. This is for implementation simplicity, which may be relaxed in the future.
 1. `$ref` is not supported . This is for implementation simplicity, which may be relaxed in the future.
+1. The data model root value cannot use `default`. This is because a default value for a data model has no meaning.
+1. The data model root value cannot use `const`. This is because a constant value for a data model has no meaning.
+1. The data model root value cannot use `enum` . This is for implementation simplicity, which may be relaxed in the future.
 
 ## SQLAlchemy
 
@@ -73,6 +76,9 @@ SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.o
 ### Property Value
 
 1. If a property is of type `string`, it cannot define `maxLength`. This is for implementation simplicity, which may be relaxed in the future.
+1. A property cannot define `default`. This is for implementation simplicity, which may be relaxed in the future.
+1. A property cannot define `enum`. This is for implementation simplicity, which may be relaxed in the future.
+1. A property cannot define `const`. This is for implementation simplicity, which may be relaxed in the future.
 
 ### Extensions
 
