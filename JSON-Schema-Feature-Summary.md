@@ -3,12 +3,12 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
 # Contents
 
 1. [Types](#types)
-1. [`string`](#string)
-1. [`integer` and `number`](#integer-and-number)
-1. [`boolean`](#boolean)
-1. [`object`](#object)
-1. [`array`](#array)
-1. [`null`](#null)
+    1. [`string`](#string)
+    1. [`integer` and `number`](#integer-and-number)
+    1. [`boolean`](#boolean)
+    1. [`object`](#object)
+    1. [`array`](#array)
+    1. [`null`](#null)
 
 # Types
 
@@ -26,7 +26,7 @@ These can be used on their own or as combinations of types using the `type` keyw
 
 The below discussion concerns each of the above types.
 
-# `string`
+## `string`
 
 * `minLength` and `maxLength` constrain the number of characters of the property.
 * `pattern` constrains the property value to conform to the regular expression.
@@ -38,18 +38,18 @@ The below discussion concerns each of the above types.
 
 More information here: https://json-schema.org/understanding-json-schema/reference/string.html#string
 
-# `integer` and `number`
+## `integer` and `number`
 
 * `multipleOf` constrains the number to be a multiple of this value.
 * `minimum`, `exclusiveMinimum`, `maximum` and `exclusiveMaximum` constrain the number to be within a range of values.
 
 More information here: https://json-schema.org/understanding-json-schema/reference/numeric.html#numeric
 
-# `boolean`
+## `boolean`
 
 More information here: https://json-schema.org/understanding-json-schema/reference/boolean.html#boolean
 
-# `object`
+## `object`
 
 * `properties` is a key-value map that constrains the object properties with names matching the key to conform to the schema defined in the value. The schema can be any JSON Schema compliant value.
 * `additionalProperties` either is `false`, in which case no properties not defined in `properties` are allowed, or an object which defines the schema of any properties not defined under `properties`.
@@ -61,7 +61,7 @@ More information here: https://json-schema.org/understanding-json-schema/referen
 
 More information here: https://json-schema.org/understanding-json-schema/reference/object.html#object
 
-# `array`
+## `array`
 
 * `items` constrains the values of the array to either all conform to the schema if the value is an object or each item at an index to conform to the schema defined at that index in the items array fit he value is an array. If the value is an array, `additionalItems` is either `false` in which case no items beyond those defined under `items` are allowed or a schema which all additional items must conform to.
 * `minItems` and `maxItems` constrain the array to have a length within a certain range.
@@ -69,6 +69,6 @@ More information here: https://json-schema.org/understanding-json-schema/referen
 
 More information here: https://json-schema.org/understanding-json-schema/reference/array.html#array
 
-# `null`
+## `null`
 
 More information here: https://json-schema.org/understanding-json-schema/reference/null.html#null
