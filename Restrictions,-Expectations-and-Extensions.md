@@ -54,7 +54,9 @@ The following sections discuss each supported language and defines the rules and
 The following rules apply to all languages.
 
 1. `allOf`, `anyOf`, `oneOf` and `not` are not supported. This is for implementation simplicity, which may be relaxed in the future.
-1. `$ref` is not supported . This is for implementation simplicity, which may be relaxed in the future.
+1. `$ref` is not supported. This is for implementation simplicity, which may be relaxed in the future.
+1. `contentMediaType` is not supported. This is for implementation simplicity, which may be relaxed in the future.
+1. `contentEncoding` is not supported. This is for implementation simplicity, which may be relaxed in the future.
 1. The data model root value cannot use `default`. This is because a default value for a data model has no meaning.
 1. The data model root value cannot use `const`. This is because a constant value for a data model has no meaning.
 1. The data model root value cannot use `enum` . This is for implementation simplicity, which may be relaxed in the future.
