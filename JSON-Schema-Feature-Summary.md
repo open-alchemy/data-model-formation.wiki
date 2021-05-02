@@ -91,7 +91,7 @@ More information: https://json-schema.org/understanding-json-schema/reference/ge
 # Media
 
 * `contentMediaType` defines a MIME type of a string (e.g., `text/html`).
-* `contentEncoding ` defines the encoding of a string (e.g., `binary `).
+* `contentEncoding ` defines the encoding of a string (e.g., `binary`).
 
 More information: https://json-schema.org/understanding-json-schema/reference/non_json_data.html
 
