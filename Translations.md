@@ -1,8 +1,14 @@
 DataModelFormation translates data models defines in JSON Schema to their equivalent representation in other languages. This page discusses how the translation is performed for each supported language.
 
+# Contents
+
+1. [SQLAlchemy](#sqlalchemy)
+1. [Data Classes](#data-classes)
+
 # SQLAlchemy
 
 - Each data model is translated to a SQLAlchemy mapping: https://docs.sqlalchemy.org/en/14/orm/tutorial.html#declare-a-mapping.
+- The name of the class is set based on the name of the data model.
 - `__tablename__` is set based on `x-dmf-sqlalchemy-tablename`.
 - Each data model property is translated to a `Column`: https://docs.sqlalchemy.org/en/14/core/metadata.html#sqlalchemy.schema.Column. The following table defines the property type mapping:
 
@@ -18,3 +24,21 @@ DataModelFormation translates data models defines in JSON Schema to their equiva
 
 - The `primary_key` argument to a `Column` is set based on `x-dmf-sqlalchemy-primary-key`.
 - The `nullable` argument is set based on whether `null` is in the `type` array.
+
+# Data Classes
+
+- Each data model is translated to a data class: https://docs.python.org/3/library/dataclasses.html.
+- The name of the class is set based on the name of the data model.
+- Each data model property is translated to a class attribute. The following table defines the property type mapping:
+
+| JSON Schema                      | SQLAlchemy                                                                              |
+| -------------------------------- | --------------------------------------------------------------------------------------- |
+| `integer`                        | `int`: https://docs.python.org/3/library/functions.html#int                             |
+| `number`                         | `float`: https://docs.python.org/3/library/functions.html#float                         |
+| `string` with `date-time` format | `date time.datetime`: https://docs.python.org/3/library/datetime.html#datetime.datetime |
+| `string` with `date` format      | `date time.date`: https://docs.python.org/3/library/datetime.html#datetime.date         |
+| `string` with `time` format      | `date time.time`: https://docs.python.org/3/library/datetime.html#datetime.time         |
+| `string`                         | `str`: https://docs.python.org/3/library/stdtypes.html#str                              |
+| `boolean`                        | `bool`: https://docs.python.org/3/library/functions.html#bool                           |
+
+- The attribute type is wrapped in `typing.Optional` based on whether `null` is in the `type` array.
