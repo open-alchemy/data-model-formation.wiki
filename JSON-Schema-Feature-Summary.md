@@ -7,6 +7,7 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
 1. [`integer` and `number`](#integer-and-number)
 1. [`boolean`](#boolean)
 1. [`object`](#object)
+1. [`array`](#array)
 
 # Types
 
@@ -57,5 +58,16 @@ https://json-schema.org/understanding-json-schema/reference/boolean.html#boolean
 * `dependencies` change the schema of an object based on the presence or absence of certain properties.
 * `patternProperties` is a key-value map that constrains the object properties with names matching the pattern in the key to conform to the schema defined in the value.
 
-https://json-schema.org/understanding-json-schema/reference/object.html#object
+More information here: https://json-schema.org/understanding-json-schema/reference/object.html#object
 
+# `array`
+
+* `items` constrains the values of the array to either all conform to the schema if the value is an object or each item at an index to conform to the schema defined at that index in the items array fit he value is an array. If the value is an array, `additionalItems` is either `false` in which case no items beyond those defined under `items` are allowed or a schema which all additional items must conform to.
+* `minItems` and `maxItems` constrain the array to have a length within a certain range.
+* `uniqueItems` constrains the array values to be unique if the value is `true`.
+
+https://json-schema.org/understanding-json-schema/reference/array.html#array
+
+# `null`
+
+More information here: https://json-schema.org/understanding-json-schema/reference/null.html#null
