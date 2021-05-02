@@ -15,6 +15,7 @@ These restrictions, expectations and extensions are defined as configuration. Th
 1. [Languages](#languages)
     1. [Global](#global)
     1. [SQLAlchemy](#sqlalchemy)
+    1. [Data Classes](#data-classes)
 
 # Rules
 
@@ -59,9 +60,13 @@ The following rules apply to all languages.
 1. `$ref` is not supported. This is for implementation simplicity, which may be relaxed in the future.
 1. `contentMediaType` is not supported. This is for implementation simplicity, which may be relaxed in the future.
 1. `contentEncoding` is not supported. This is for implementation simplicity, which may be relaxed in the future.
+
+### Root Value
+
 1. The data model root value cannot use `default`. This is because a default value for a data model has no meaning.
 1. The data model root value cannot use `const`. This is because a constant value for a data model has no meaning.
 1. The data model root value cannot use `enum` . This is for implementation simplicity, which may be relaxed in the future.
+1. The data model root value cannot use `dependencies`. This is for implementation simplicity, which may be relaxed in the future.
 
 ## SQLAlchemy
 
@@ -74,8 +79,7 @@ SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.o
 1. The property names must be valid identifiers and not be a keyword as defined here: https://docs.python.org/3/reference/lexical_analysis.html#identifiers. This is because properties are mapped to class attributes which must satisfy this constraint.
 1. The data model root value must have properties that are of the types `string`, `integer`, `number` or `boolean` or a combination of these with `null` in an array. This is for implementation simplicity, which may be relaxed in the future.
 1. The data model root value either cannot use `additionalProperties` or it must set it to `false`. This is because SQL databases cannot have an arbitrary number of additional columns.
-1. The data model root value either cannot use `patternProperties`. This is because SQL databases cannot have an arbitrary number of additional columns.
-1. The data model root value cannot use `dependencies`. This is for implementation simplicity, which may be relaxed in the future.
+1. The data model root value cannot use `patternProperties`. This is because SQL databases cannot have an arbitrary number of additional columns.
 
 ### Property Value
 
@@ -90,5 +94,19 @@ SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.o
 1. A data model property may include the `x-dmf-sqlalchemy-primary-key` extension property which sets the column for the property to be a primary key of the table in the database.
 
 ## Data Classes
+
+### Root Value
+
+1. The data model root value must be of type `object` or `[object]`. This is because a data model is mapped to a class which is most closely related to the `object` type.
+1. The property names must be valid identifiers and not be a keyword as defined here: https://docs.python.org/3/reference/lexical_analysis.html#identifiers. This is because properties are mapped to class attributes which must satisfy this constraint.
+1. The data model root value must have properties that are of the types `string`, `integer`, `number`, `boolean` or `array` or a combination of these with `null` in an array. This is for implementation simplicity, which may be relaxed in the future.
+1. The data model root value either cannot use `additionalProperties` or it must set it to `false`. This is because classes cannot have an arbitrary number of additional attributes.
+1. The data model root value cannot use `patternProperties`. This is because classes cannot have an arbitrary number of additional attributes.
+
+### Property Value
+
+1. A property cannot define `default`. This is for implementation simplicity, which may be relaxed in the future.
+1. A property cannot define `enum`. This is for implementation simplicity, which may be relaxed in the future.
+1. A property cannot define `const`. This is for implementation simplicity, which may be relaxed in the future.
 
 Data Classes are a way of creating classes with special methods in Python. You can find out more here: https://docs.python.org/3/library/dataclasses.html
