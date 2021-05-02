@@ -4,6 +4,7 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
 
 1. [Types](#types)
 1. [`string`](#string)
+1. [`integer` and `number`](#integer-and-number)
 
 # Types
 
@@ -23,7 +24,7 @@ The below discussion concerns each of the above types.
 
 # `string`
 
-* `minLength` and `maxLength` constrain the number of characters of the property in some way.
+* `minLength` and `maxLength` constrain the number of characters of the property.
 * `pattern` constrains the property value to conform to the regular expression.
 * `format` constrains the property value to be a more specific kind of `string`. This is an *optional* feature. Inbuilt formats include:
     * `date-time`,
@@ -32,3 +33,10 @@ The below discussion concerns each of the above types.
     * `json-pointer`.
 
 More information here: https://json-schema.org/understanding-json-schema/reference/string.html#string
+
+# `integer` and `number`
+
+* `multipleOf` constrains the number to be a multiple of this value.
+* `minimum`, `exclusiveMinimum`, `maximum` and `exclusiveMaximum` constrain the number to be within a range of values.
+
+More information here: https://json-schema.org/understanding-json-schema/reference/numeric.html#numeric
