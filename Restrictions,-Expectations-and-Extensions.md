@@ -78,3 +78,7 @@ SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.o
 
 1. Each data model root value must have the `x-dmf-sqlalchemy-tablename` extension property as a string which defines the table name the data model is mapped to in the database. This is because every table in the database must have a name.
 1. A data model property may include the `x-dmf-sqlalchemy-primary-key` extension property which sets the column for the property to be a primary key of the table in the database.
+
+## Data Classes
+
+Data Classes are a way of creating classes with special methods in Python. You can find out more here: https://docs.python.org/3/library/dataclasses.html
