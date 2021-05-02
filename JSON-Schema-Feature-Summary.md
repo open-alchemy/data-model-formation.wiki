@@ -72,3 +72,12 @@ More information here: https://json-schema.org/understanding-json-schema/referen
 ## `null`
 
 More information here: https://json-schema.org/understanding-json-schema/reference/null.html#null
+
+# Annotations
+
+* `title` and `description` are a short and long explanation for the purpose of the value.
+* `default` provides a value for an item if it is missing.
+* `examples` provides an array of values that conform with a schema.
+* `$comment` is for JSON Schema comments only.
+* `enum` restricts the value to any values within the array.
+* `const` restricts a value to just that value.
