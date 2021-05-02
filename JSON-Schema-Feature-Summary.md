@@ -11,6 +11,7 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
     1. [`null`](#null)
 1. [Generic Keywords](#generic-keywords)
 1. [Media](#media)
+1. [Combining Schemas](#combining-schemas)
 
 # Types
 
@@ -92,3 +93,12 @@ More information: https://json-schema.org/understanding-json-schema/reference/ge
 * `contentEncoding ` defines the encoding of a string (e.g., `binary `).
 
 More information: https://json-schema.org/understanding-json-schema/reference/non_json_data.html
+
+# Combining Schemas
+
+* `allOf` requires a value to conform to all schemas in the array.
+* `anyOf` requires a value to conform to any one or more of the schemas in the array.
+* `oneOf` requires a value to conform to exactly one of the schemas in the array.
+* `not` requires a value to not conform to the schemas.
+
+More information: https://json-schema.org/understanding-json-schema/reference/combining.html
