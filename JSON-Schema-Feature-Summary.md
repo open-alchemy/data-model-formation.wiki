@@ -1,0 +1,19 @@
+DataModelFormation relies on mapping JSON Schema features to features in other data model languages. For defining restrictions and translations for a new language, an understanding of JSON Schema features is required. This page provides a summary of all relevant JSON Schema features.
+
+# Contents
+
+1. [Types](#types)
+
+# Types
+
+JSON Schema defines 8 types:
+
+1. `string`
+1. `integer`
+1. `number`
+1. `boolean`
+1. `object`
+1. `array`
+1. `null`
+
+These can be used on their own or as combinations of types using the `type` keyword. More information here: https://json-schema.org/understanding-json-schema/reference/type.html
