@@ -3,6 +3,7 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
 # Contents
 
 1. [Types](#types)
+1. [`string`](#string)
 
 # Types
 
@@ -17,3 +18,7 @@ JSON Schema defines 8 types:
 1. `null`
 
 These can be used on their own or as combinations of types using the `type` keyword. More information here: https://json-schema.org/understanding-json-schema/reference/type.html
+
+The below discussion concerns each of the above types.
+
+# `string`
