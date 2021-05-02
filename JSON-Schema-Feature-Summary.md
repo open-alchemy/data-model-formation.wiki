@@ -13,7 +13,8 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
 1. [Media](#media)
 1. [Combining Schemas](#combining-schemas)
 1. [Conditional Subschemas](#conditional-subschemas)
-1. [`$schema`}(#$schema)
+1. [`$schema`](#schema)
+1. [Structuring Complex Schemas](#structuring-complex-schemas)
 
 # Types
 
@@ -114,3 +115,10 @@ More information: https://json-schema.org/understanding-json-schema/reference/co
 # `$schema`
 
 Defines the JSON Schema draft for the JSON fragment. More information: https://json-schema.org/understanding-json-schema/reference/schema.html
+
+# Structuring Complex Schemas
+
+* `$ref` is logically replaced by the value that referenced by the JSON pointer value.
+* `$id` defines a unique identifier for the schema.
+
+More information: https://json-schema.org/understanding-json-schema/structuring.html
