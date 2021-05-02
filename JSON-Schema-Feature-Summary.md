@@ -8,6 +8,7 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
 1. [`boolean`](#boolean)
 1. [`object`](#object)
 1. [`array`](#array)
+1. [`null`](#null)
 
 # Types
 
@@ -46,7 +47,7 @@ More information here: https://json-schema.org/understanding-json-schema/referen
 
 # `boolean`
 
-https://json-schema.org/understanding-json-schema/reference/boolean.html#boolean
+More information here: https://json-schema.org/understanding-json-schema/reference/boolean.html#boolean
 
 # `object`
 
@@ -66,7 +67,7 @@ More information here: https://json-schema.org/understanding-json-schema/referen
 * `minItems` and `maxItems` constrain the array to have a length within a certain range.
 * `uniqueItems` constrains the array values to be unique if the value is `true`.
 
-https://json-schema.org/understanding-json-schema/reference/array.html#array
+More information here: https://json-schema.org/understanding-json-schema/reference/array.html#array
 
 # `null`
 
