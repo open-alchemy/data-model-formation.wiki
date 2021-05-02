@@ -10,6 +10,7 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
     1. [`array`](#array)
     1. [`null`](#null)
 1. [Generic Keywords](#generic-keywords)
+1. [Media](#media)
 
 # Types
 
@@ -84,3 +85,10 @@ More information here: https://json-schema.org/understanding-json-schema/referen
 * `const` restricts a value to just that value.
 
 More information: https://json-schema.org/understanding-json-schema/reference/generic.html
+
+# Media
+
+* `contentMediaType` defines a MIME type of a string (e.g., `text/html`).
+* `contentEncoding ` defines the encoding of a string (e.g., `binary `).
+
+More information: https://json-schema.org/understanding-json-schema/reference/non_json_data.html
