@@ -9,6 +9,7 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
     1. [`object`](#object)
     1. [`array`](#array)
     1. [`null`](#null)
+1. [Generic Keywords](#generic-keywords)
 
 # Types
 
@@ -73,7 +74,7 @@ More information here: https://json-schema.org/understanding-json-schema/referen
 
 More information here: https://json-schema.org/understanding-json-schema/reference/null.html#null
 
-# Annotations
+# Generic Keywords
 
 * `title` and `description` are a short and long explanation for the purpose of the value.
 * `default` provides a value for an item if it is missing.
@@ -81,3 +82,5 @@ More information here: https://json-schema.org/understanding-json-schema/referen
 * `$comment` is for JSON Schema comments only.
 * `enum` restricts the value to any values within the array.
 * `const` restricts a value to just that value.
+
+More information: https://json-schema.org/understanding-json-schema/reference/generic.html
