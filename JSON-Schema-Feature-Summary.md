@@ -12,6 +12,7 @@ DataModelFormation relies on mapping JSON Schema features to features in other d
 1. [Generic Keywords](#generic-keywords)
 1. [Media](#media)
 1. [Combining Schemas](#combining-schemas)
+1. [Conditional Subschemas](#conditional-subschemas)
 
 # Types
 
@@ -102,3 +103,9 @@ More information: https://json-schema.org/understanding-json-schema/reference/no
 * `not` requires a value to not conform to the schemas.
 
 More information: https://json-schema.org/understanding-json-schema/reference/combining.html
+
+# Conditional Subschemas
+
+* `if` defines a subschema that, if it matches, applies the subschema under `then` and otherwise applies the subschema under `else`.
+
+More information: https://json-schema.org/understanding-json-schema/reference/conditionals.html
