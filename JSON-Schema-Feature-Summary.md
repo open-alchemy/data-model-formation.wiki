@@ -22,3 +22,13 @@ These can be used on their own or as combinations of types using the `type` keyw
 The below discussion concerns each of the above types.
 
 # `string`
+
+* `minLength` and `maxLength` constrain the number of characters of the property in some way.
+* `pattern` constrains the property value to conform to the regular expression.
+* `format` constrains the property value to be a more specific kind of `string`. This is an *optional* feature. Inbuilt formats include:
+    * `date-time`,
+    * `date`,
+    * `time` and
+    * `json-pointer`.
+
+More information here: https://json-schema.org/understanding-json-schema/reference/string.html#string
