@@ -95,6 +95,8 @@ SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.o
 
 ## Data Classes
 
+Data Classes are a way of creating classes with special methods in Python. You can find out more here: https://docs.python.org/3/library/dataclasses.html
+
 ### Root Value
 
 1. The data model root value must be of type `object` or `[object]`. This is because a data model is mapped to a class which is most closely related to the `object` type.
@@ -108,5 +110,3 @@ SQLAlchemy is a Python ORM. You can find out more here: https://www.sqlalchemy.o
 1. A property cannot define `default`. This is for implementation simplicity, which may be relaxed in the future.
 1. A property cannot define `enum`. This is for implementation simplicity, which may be relaxed in the future.
 1. A property cannot define `const`. This is for implementation simplicity, which may be relaxed in the future.
-
-Data Classes are a way of creating classes with special methods in Python. You can find out more here: https://docs.python.org/3/library/dataclasses.html
