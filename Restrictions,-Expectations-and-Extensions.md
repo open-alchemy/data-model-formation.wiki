@@ -154,8 +154,8 @@ SQLAlchemy is a Python ORM. You can find out more here:
    mapped to in the database. This is because every table in the database must
    have a name.
 1. A data model property may include the `x-dmf-sqlalchemy-primary-key`
-   extension property which sets the column for the property to be a primary key
-   of the table in the database.
+   extension property as a boolean which sets the column for the property to be
+   a primary key of the table in the database.
 
 ### Data Classes
 
@@ -233,7 +233,14 @@ here: <https://pynamodb.readthedocs.io/en/latest/index.html>
 1. Each data model root value must have the `x-dmf-pynamodb-table-name`
    extension property as a string which defines the table name the data model is
    mapped to in DynamoDB. This is because every table must have a name.
+1. A data model property may include the `x-dmf-pynamodb-hash-key` extension
+   property as a boolean which determines whether the property is the hash key.
 1. Exactly one data model property must include the `x-dmf-pynamodb-hash-key`
-   extension property which sets the property to be the hash key.
-1. Exactly one data model property may include the `x-dmf-pynamodb-range-key`
-   extension property which sets the property to be the range key.
+   extension property with a value of `true` which sets that property to be the
+   hash key.
+1. A data model property may include the `x-dmf-pynamodb-range-key` extension
+   property as a boolean which determines whether the property is the range
+   key.
+1. At most one data model property may include the `x-dmf-pynamodb-range-key`
+   extension property with a value of `true` which sets that property to be the
+   range key.
