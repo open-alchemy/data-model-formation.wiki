@@ -1,12 +1,14 @@
 # DataModelFormation
 
-Create and manage data models with JSON Schema as the source and translated data
-models, such as SQLAlchemy, as the output. Avoid duplicating data model
-definitions in OpenAPI specifications, SQLAlchemy and in code and instead define
-the data models in JSON Schema once and re-use the definitions wherever you
-need. For example, the following JSON Schema defines an employee:
+Create and manage data models in JSON Schema and translated data models into
+other formats, such as SQLAlchemy, from the command line. Avoid duplicating
+data model definitions in OpenAPI specifications, SQLAlchemy and in code and
+instead define the data models in JSON Schema once and re-use the definitions
+wherever you need. For example, the following JSON Schema defines an employee
+(assume it is stored in `data-models.yaml`):
 
 ```YAML
+# data-models.yaml
 definitions:
   Employee:
     description: Person that works for a company
@@ -22,7 +24,19 @@ definitions:
         type: string
 ```
 
-which DataModelFormation translates to the following SQLAlchemy models:
+Install DataModelFormation using:
+
+```bash
+pip install data_model_formation
+```
+
+To translate the above JSON Schema to SQLAlchemy models:
+
+```bash
+data_model_formation data-models.yaml SQLAlchemy > models.py
+```
+
+Which writes the following SQLAlchemy models to `models.py`:
 
 ```Python
 import sqlalchemy as sa
@@ -46,7 +60,13 @@ class Employee(Base):
     name = sa.Column(sa.String)
 ```
 
-and/ or to the following dataclasses:
+To translate the above JSON Schema to Dataclasses:
+
+```bash
+data_model_formation data-models.yaml dataclasses > models.py
+```
+
+Which writes the following Dataclasses to `models.py`:
 
 ```Python
 from dataclasses import dataclass
