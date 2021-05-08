@@ -29,6 +29,7 @@ informed:
    1. [Global](#global)
    1. [SQLAlchemy](#sqlalchemy)
    1. [Data Classes](#data-classes)
+   1. [PynamoDB](#pynamodb)
 
 ## Rules
 
@@ -189,3 +190,50 @@ can find out more here: <https://docs.python.org/3/library/dataclasses.html>
    may be relaxed in the future.
 1. A property cannot define `const`. This is for implementation simplicity,
    which may be relaxed in the future.
+
+### PynamoDB
+
+PynamoDB is a Pythonic interface for Amazon's DynamoDB. You can find out more
+here: <https://pynamodb.readthedocs.io/en/latest/index.html>
+
+#### PynamoDB Root Value
+
+1. The data model root value must be of type `object` or `[object]`. This is
+   because a data model is mapped to a table which is most closely related to
+   the `object` type.
+1. The data model root value must define at least 1 property under
+   `properties`. This is because properties are mapped to table properties and
+   there must be at least a hash key defined for a table.
+1. The property names must be valid identifiers and not be a keyword as defined
+   here:
+   <https://docs.python.org/3/reference/lexical_analysis.html#identifiers>. This
+   is because properties are mapped to class attributes which must satisfy this
+   constraint.
+1. The data model root value must have properties that are of the types
+   `string`, `integer`, `number` or `boolean` or a combination of these with
+   `null` in an array. This is for implementation simplicity, which may be
+   relaxed in the future.
+1. The data model root value either cannot use `additionalProperties` or it must
+   set it to `false`. This is because PynamoDB does not support arbitrary
+   additional attributes.
+1. The data model root value cannot use `patternProperties`. This is because
+   PynamoDB does not support arbitrary additional attributes.
+
+### PynamoDB Property Value
+
+1. A property cannot define `default`. This is for implementation simplicity,
+   which may be relaxed in the future.
+1. A property cannot define `enum`. This is for implementation simplicity, which
+   may be relaxed in the future.
+1. A property cannot define `const`. This is for implementation simplicity,
+   which may be relaxed in the future.
+
+#### PynamoDB Extensions
+
+1. Each data model root value must have the `x-dmf-pynamodb-table-name`
+   extension property as a string which defines the table name the data model is
+   mapped to in DynamoDB. This is because every table must have a name.
+1. Exactly one data model property must include the `x-dmf-pynamodb-hash-key`
+   extension property which sets the property to be the hash key.
+1. Exactly one data model property may include the `x-dmf-pynamodb-range-key`
+   extension property which sets the property to be the range key.
