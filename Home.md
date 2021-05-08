@@ -1,4 +1,10 @@
-Create and manage data models with JSON Schema as the source and translated data models, such as SQLAlchemy, as the output. Avoid duplicating data model definitions in OpenAPI specifications, SQLAlchemy and in code and instead define the data models in JSON Schema once and re-use the definitions wherever you need. For example, the following JSON Schema defines an employee:
+# DataModelFormation
+
+Create and manage data models with JSON Schema as the source and translated data
+models, such as SQLAlchemy, as the output. Avoid duplicating data model
+definitions in OpenAPI specifications, SQLAlchemy and in code and instead define
+the data models in JSON Schema once and re-use the definitions wherever you
+need. For example, the following JSON Schema defines an employee:
 
 ```YAML
 definitions:
