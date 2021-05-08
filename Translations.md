@@ -1,8 +1,8 @@
 # Translations
 
 DataModelFormation translates data models defines in JSON Schema to their
-equivalent representation in other languages. This page discusses how the
-translation is performed for each supported language.
+equivalent representation in other formats. This page discusses how the
+translation is performed for each supported format.
 
 ## Contents
 

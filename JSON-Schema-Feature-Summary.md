@@ -1,8 +1,8 @@
 # JSON Schema Feature Summary
 
 DataModelFormation relies on mapping JSON Schema features to features in other
-data model languages. For defining restrictions and translations for a new
-language, an understanding of JSON Schema features is required. This page
+data model formats. For defining restrictions and translations for a new
+format, an understanding of JSON Schema features is required. This page
 provides a summary of all relevant JSON Schema features.
 
 ## Contents

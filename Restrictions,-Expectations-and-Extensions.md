@@ -1,14 +1,14 @@
 # Restrictions, Expectations and Extensions
 
-DataModelFormation translations from JSON Schema to another language (such as
+DataModelFormation translations from JSON Schema to other formats (such as
 SQLAlchemy) try to find the closest possible mapping. However, there are certain
-JSON Schema features that may not be supported by the output language, some
-optional JSON Schema elements may be required in the output language and JSON
-Schema may not be descriptive enough for all features in the output language.
+JSON Schema features that may not be supported by the output format, some
+optional JSON Schema elements may be required in the output format and JSON
+Schema may not be descriptive enough for all features in the output format.
 DataModelFormation addresses this by defining rules that impose restrictions
 (JSON Schema features that cannot be used) and expectations (optional JSON
 Schema features that must be used) and adding extensions (additions to JSON
-Schema) depending on the requested output language(s).
+Schema) depending on the requested output format.
 
 These restrictions, expectations and extensions are defined as configuration.
 The focus for rules is to detect violations as early as possible and to teach
@@ -25,7 +25,7 @@ informed:
    1. [Rule Assumptions](#rule-assumptions)
    1. [Rule Definition](#rule-definition)
 1. [Extensions](#extensions)
-1. [Languages](#languages)
+1. [Formats](#formats)
    1. [Global](#global)
    1. [SQLAlchemy](#sqlalchemy)
    1. [Data Classes](#data-classes)
@@ -45,7 +45,7 @@ A rule expresses a restriction to or an expectation on top of JSON Schema.
 ### Rule Definition
 
 - A rule must define the reason it is imposed.
-- A rule must define the language it is applicable to.
+- A rule must define the formats it is applicable to.
 - The applicability of a rule to a value is initially defined as a regular
   expressions that matches one or more JSON Pointer to a value.
 - The applicability of a rule to a value is optionally further refined by a
@@ -66,22 +66,22 @@ A rule expresses a restriction to or an expectation on top of JSON Schema.
 
 A extension adds additional features to JSON Schema that are not supported by
 default. This is done using extension properties that start with
-`x-dmf-<language>-`. An extension property is made up of
+`x-dmf-<format>-`. An extension property is made up of
 
-1. the language it is applicable to,
+1. the format it is applicable to,
 1. a description that establishes why the extension exists and where it should
    be used,
 1. the property name and
 1. the schema of the property defined using JSON Schema.
 
-## Languages
+## Formats
 
-The following sections discuss each supported language and defines the rules and
-extensions for that language.
+The following sections discuss each supported formats and defines the rules and
+extensions for that format.
 
 ### Global
 
-The following rules apply to all languages.
+The following rules apply to all formats.
 
 1. If defined, the value of `$schema` must be
    `http://json-schema.org/draft/2020-12/schema#`. _If not defined, it is
