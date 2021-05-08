@@ -8,6 +8,7 @@ translation is performed for each supported language.
 
 1. [SQLAlchemy](#sqlalchemy)
 1. [Data Classes](#data-classes)
+1. [PynamoDB](#pynamodb)
 
 ## SQLAlchemy
 
@@ -42,7 +43,7 @@ translation is performed for each supported language.
 - Each data model property is translated to a class attribute. The following
   table defines the property type mapping:
 
-| JSON Schema                      | SQLAlchemy                                                                               |
+| JSON Schema                      | Data Class                                                                               |
 | -------------------------------- | ---------------------------------------------------------------------------------------- |
 | `integer`                        | `int`: <https://docs.python.org/3/library/functions.html#int>                            |
 | `number`                         | `float`: <https://docs.python.org/3/library/functions.html#float>                        |
@@ -54,3 +55,26 @@ translation is performed for each supported language.
 
 - The attribute type is wrapped in `typing.Optional` based on whether `null` is
   in the `type` array.
+
+## PynamoDB
+
+- Each data model is translated to a PynamoDB model:
+  <https://pynamodb.readthedocs.io/en/latest>.
+- The name of the model is set based on the name of the data model.
+- `table_name` in the meta class is set based on `x-dmf-pynamodb-table-name`.
+- Each data model property is translated to a class attribute. The following
+  table defines the property type mapping:
+
+| JSON Schema | PynamoDB                                                                                                      |
+| ----------- | ------------------------------------------------------------------------------------------------------------- |
+| `integer`   | `NumberAttribute`: <https://pynamodb.readthedocs.io/en/latest/api.html#pynamodb.attributes.NumberAttribute>   |
+| `number`    | `NumberAttribute`: <https://pynamodb.readthedocs.io/en/latest/api.html#pynamodb.attributes.NumberAttribute>   |
+| `string`    | `UnicodeAttribute`: <https://pynamodb.readthedocs.io/en/latest/api.html#pynamodb.attributes.UnicodeAttribute> |
+| `boolean`   | `BooleanAttribute`: <https://pynamodb.readthedocs.io/en/latest/api.html#pynamodb.attributes.BooleanAttribute> |
+
+- The `null` parameter for an attribute is set based on whether `null` is in the
+  `type` array.
+- The `hash_key` parameter for an attribute is set based on
+  `x-dmf-pynamodb-hash-key`
+- The `range_key` parameter for an attribute is set based on
+  `x-dmf-pynamodb-range-key`
