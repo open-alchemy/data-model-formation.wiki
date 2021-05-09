@@ -36,6 +36,9 @@ To translate the above JSON Schema to SQLAlchemy models:
 data_model_formation data-models.yaml SQLAlchemy > models.py
 ```
 
+> **_NOTE:_** The JSON Schema is assumed to be valid. Passing invalid JSON
+> Schema results in undefined behavior.
+
 Which writes the following SQLAlchemy models to `models.py`:
 
 ```Python
